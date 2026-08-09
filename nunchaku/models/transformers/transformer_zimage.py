@@ -635,7 +635,9 @@ class NunchakuZImageTransformer2DModel(ZImageTransformer2DModel, NunchakuModelLo
         if unquantized_loras:
             self._apply_unquantized_loras(unquantized_loras, strength)
 
-        logger.info(f"Loaded LoRA with strength {strength}, {len(quantized_loras)} quantized layers, {len(unquantized_loras)} unquantized layers")
+        logger.info(
+            f"Loaded LoRA with strength {strength}, {len(quantized_loras)} quantized layers, {len(unquantized_loras)} unquantized layers"
+        )
 
     def set_lora_strength(self, strength: float = 1.0):
         """

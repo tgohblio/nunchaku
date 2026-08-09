@@ -337,7 +337,9 @@ class SVDQW4A4Linear(nn.Module):
 
         del self.proj_down
         del self.proj_up
-        self.proj_down = nn.Parameter(original_proj_down.to(device=device, dtype=dtype).contiguous(), requires_grad=False)
+        self.proj_down = nn.Parameter(
+            original_proj_down.to(device=device, dtype=dtype).contiguous(), requires_grad=False
+        )
         self.proj_up = nn.Parameter(original_proj_up.to(device=device, dtype=dtype).contiguous(), requires_grad=False)
         self.rank = original_rank
 
