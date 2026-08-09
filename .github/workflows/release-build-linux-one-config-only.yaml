@@ -69,7 +69,7 @@ jobs:
         run: git log -1 --oneline
       - name: Build wheels
         env:
-          MAX_JOBS: 4
+          MAX_JOBS: 2
         run: |
           if [[ "${{ matrix.torch }}" == "pre" ]]; then
             bash scripts/build_linux_wheel_torch_nightly.sh ${{ matrix.python }} ${{ matrix.torch }} ${{ matrix.cuda }} $MAX_JOBS
