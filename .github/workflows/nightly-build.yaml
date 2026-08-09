@@ -15,7 +15,7 @@ jobs:
       tag_name: ${{ steps.tag.outputs.tag_name }}
     steps:
       - name: Checkout main branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           ref: main
@@ -86,7 +86,7 @@ jobs:
             cuda: "12.8"
     steps:
       - name: Checkout to the tag
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           ref: ${{ needs.tag.outputs.tag_name }}
@@ -129,7 +129,7 @@ jobs:
             cuda: "12.8"
     steps:
       - name: Checkout to the tag
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           ref: ${{ needs.tag.outputs.tag_name }}
