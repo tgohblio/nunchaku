@@ -12,7 +12,7 @@ jobs:
       tag_name: ${{ steps.set-tag.outputs.tag_name }}
     steps:
       - name: Checkout main branch
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           ref: main
@@ -60,7 +60,7 @@ jobs:
             cuda: "12.8"
     steps:
       - name: Checkout to the tag
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           ref: ${{ needs.release.outputs.tag_name }}
@@ -84,7 +84,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       # - name: Upload wheels to HuggingFace Hub
@@ -114,7 +114,7 @@ jobs:
             cuda: "12.8"
     steps:
       - name: Checkout to the tag
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           ref: ${{ needs.release.outputs.tag_name }}

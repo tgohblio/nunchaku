@@ -38,7 +38,7 @@ jobs:
       NUNCHAKU_TEST_CACHE_ROOT: "/home/nunchaku/nunchaku_test_root"
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: true
           ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.ref || '' }}
