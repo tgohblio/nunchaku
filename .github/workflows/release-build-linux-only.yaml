@@ -44,7 +44,6 @@ jobs:
         id: set-tag
         run: |
           echo "tag_name=v${{ steps.version.outputs.version }}" >> "$GITHUB_OUTPUT"
-
   linux-wheels:
     name: Build the linux release wheels
     runs-on: [self-hosted, linux-build]
