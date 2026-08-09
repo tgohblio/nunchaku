@@ -21,6 +21,12 @@ if "%TORCH_VERSION%"=="2.8" (
 ) else if "%TORCH_VERSION%"=="2.10" (
     set TORCHVISION_VERSION=0.25
     set TORCHAUDIO_VERSION=2.10
+) else if "%TORCH_VERSION%"=="2.11" (
+    set TORCHVISION_VERSION=0.26
+    set TORCHAUDIO_VERSION=2.11
+) else if "%TORCH_VERSION%"=="2.12" (
+    set TORCHVISION_VERSION=0.27
+    set TORCHAUDIO_VERSION=2.11
 ) else (
     echo Unsupported TORCH_VERSION: %TORCH_VERSION%
     exit /b 1
