@@ -352,7 +352,18 @@ class NunchakuZImageTransformer2DModel(ZImageTransformer2DModel, NunchakuModelLo
         rope_hook = NunchakuZImageRopeHook()
         self.register_rope_hook(rope_hook)
         try:
-            return super().forward(x, t, cap_feats, patch_size, f_patch_size, return_dict)
+            # Call parent class (ZImageTransformer2DModel) forward with correct arguments
+            return super().forward(
+                x,
+                t,
+                cap_feats,
+                return_dict=return_dict,
+                controlnet_block_samples=None,
+                siglip_feats=None,
+                image_noise_mask=None,
+                patch_size=patch_size,
+                f_patch_size=f_patch_size,
+            )
         finally:
             self.unregister_rope_hook()
             del rope_hook
