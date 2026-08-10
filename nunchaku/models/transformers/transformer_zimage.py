@@ -251,6 +251,8 @@ def _convert_z_image_ff(z_ff: ZImageFeedForward) -> FeedForward:
 
 def replace_fused_module(module, incompatible_keys):
     assert isinstance(module, NunchakuZImageAttention)
+    if not hasattr(module, "to_qkv"):
+        return
     module.fused_module = NunchakuZImageFusedModule(module.to_qkv, module.norm_q, module.norm_k)
     del module.to_qkv
     del module.norm_q
